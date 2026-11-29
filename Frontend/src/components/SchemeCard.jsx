@@ -31,7 +31,7 @@ export default function SchemeCard({ scheme }) {
   // Speak scheme summary aloud
   const handleSpeak = (e) => {
     e.stopPropagation();
-    const textToRead = `${name}. विभाग: ${dept}. लाभ: ${benefit}`;
+    const textToRead = `${name}. ${dept}. ${t.screens.details.benefits}: ${benefit}`;
     speakCustomText(textToRead);
   };
 
@@ -129,7 +129,7 @@ export default function SchemeCard({ scheme }) {
       {/* Card Footer */}
       <div className="bg-slate-100/80 p-3 sm:px-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="text-[11px] text-slate-600">
-          पडताळणी: <strong>{verifiedDate}</strong>
+          {t.screens.recommendations.verifiedOn}: <strong>{verifiedDate}</strong>
         </span>
 
         <div className="flex items-center gap-2">

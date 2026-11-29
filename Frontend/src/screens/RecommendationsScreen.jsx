@@ -26,8 +26,9 @@ export default function RecommendationsScreen() {
   const CATEGORY_TABS = [
     { id: 'all', label: rec.filterAll },
     { id: 'agriculture', label: rec.filterAgriculture },
-    { id: 'insurance', label: rec.filterInsurance },
+    { id: 'education', label: rec.filterEducation },
     { id: 'finance', label: rec.filterFinance },
+    { id: 'insurance', label: rec.filterInsurance },
     { id: 'subsidy', label: rec.filterSubsidy }
   ];
 
@@ -41,11 +42,26 @@ export default function RecommendationsScreen() {
 
       // Search query check
       if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase();
-        const name = (s.names[currentLang] || s.names.mr).toLowerCase();
-        const dept = (s.dept[currentLang] || s.dept.mr).toLowerCase();
-        const benefit = (s.benefits[currentLang] || s.benefits.mr).toLowerCase();
-        return name.includes(query) || dept.includes(query) || benefit.includes(query);
+        const query = searchQuery.toLowerCase().trim();
+        const name = (s.names[currentLang] || s.names.mr || '').toLowerCase();
+        const dept = (s.dept[currentLang] || s.dept.mr || '').toLowerCase();
+        const benefit = (s.benefits[currentLang] || s.benefits.mr || '').toLowerCase();
+        const eligibility = (s.eligibility[currentLang] || s.eligibility.mr || '').toLowerCase();
+        const allNames = Object.values(s.names || {}).join(' ').toLowerCase();
+        const allTags = Object.values(s.tags || {}).join(' ').toLowerCase();
+        const id = (s.id || '').toLowerCase();
+        const cat = (s.category || '').toLowerCase();
+
+        return (
+          name.includes(query) ||
+          dept.includes(query) ||
+          benefit.includes(query) ||
+          eligibility.includes(query) ||
+          allNames.includes(query) ||
+          allTags.includes(query) ||
+          id.includes(query) ||
+          cat.includes(query)
+        );
       }
 
       return true;
@@ -54,7 +70,22 @@ export default function RecommendationsScreen() {
 
   // Audio overview of recommendations
   const handleAudioOverview = () => {
-    const text = `आपल्यासाठी एकूण ${filteredSchemes.length} योजना उपलब्ध आहेत. यामध्ये प्रधानमंत्री किसान सन्मान निधी, प्रधानमंत्री पीक विमा योजना, आणि किसान क्रेडिट कार्ड या प्रमुख योजनांचा समावेश आहे.`;
+    const count = filteredSchemes.length;
+    const names = filteredSchemes.slice(0, 3).map((s) => s.names[currentLang] || s.names.mr).join(', ');
+    let text = '';
+    if (currentLang === 'en') {
+      text = `There are ${count} schemes available${names ? `, including ${names}` : ''}.`;
+    } else if (currentLang === 'hi') {
+      text = `आपके लिए कुल ${count} योजनाएं उपलब्ध हैं${names ? `। इनमें ${names} शामिल हैं` : ''}।`;
+    } else if (currentLang === 'gu') {
+      text = `તમારા માટે કુલ ${count} યોજનાઓ ઉપલબ્ધ છે${names ? `, જેમાં ${names} સામેલ છે` : ''}.`;
+    } else if (currentLang === 'ta') {
+      text = `உங்களுக்காக மொத்தம் ${count} திட்டங்கள் உள்ளன${names ? `, இதில் ${names} அடங்கும்` : ''}.`;
+    } else if (currentLang === 'te') {
+      text = `మీ కోసం మొత్తం ${count} పథకాలు అందుబాటులో ఉన్నాయి${names ? `, వీటిలో ${names} ఉన్నాయి` : ''}.`;
+    } else {
+      text = `आपल्यासाठी एकूण ${count} योजना उपलब्ध आहेत${names ? `. यामध्ये ${names} यांचा समावेश आहे` : ''}.`;
+    }
     speakCustomText(text);
   };
 

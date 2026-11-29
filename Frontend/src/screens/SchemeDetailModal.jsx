@@ -4,7 +4,8 @@ import {
   Building,
   Bookmark,
   Volume2,
-  ExternalLink
+  ExternalLink,
+  AlertTriangle
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -34,7 +35,7 @@ export default function SchemeDetailModal() {
 
   // Speak full details
   const handleSpeakAll = () => {
-    const fullText = `${name}. ${dept}. फायदे: ${benefit}. पात्रता: ${eligibility}. अर्ज पद्धत: ${procedure}`;
+    const fullText = `${name}. ${dept}. ${t.screens.details.benefits}: ${benefit}. ${t.screens.details.eligibilityCriteria}: ${eligibility}. ${t.screens.details.applicationProcess}: ${procedure}`;
     speakCustomText(fullText);
   };
 
@@ -142,6 +143,15 @@ export default function SchemeDetailModal() {
             <div className="bg-slate-50 p-4 rounded border border-slate-200 whitespace-pre-line leading-relaxed text-slate-700">
               {procedure}
             </div>
+          </div>
+
+          {/* Official Disclaimer */}
+          <div className="bg-amber-50 p-3.5 rounded border border-amber-200 flex items-start gap-2.5 text-xs text-amber-950">
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <p className="leading-relaxed">
+              <strong className="font-bold">महत्त्वाची सूचना / Disclaimer: </strong>
+              <span className="text-amber-900">{t.disclaimer}</span>
+            </p>
           </div>
 
           {/* Verification Date */}
